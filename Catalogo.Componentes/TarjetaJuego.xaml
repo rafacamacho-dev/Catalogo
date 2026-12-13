@@ -1,0 +1,56 @@
+﻿<UserControl x:Class="Catalogo.Componentes.TarjetaJuego"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Name="Raiz" Language="es-ES"
+             Width="160" Height="322" Margin="8"
+             d:DesignWidth="160" d:DesignHeight="322">
+
+    <Border x:Name="Marco" Background="#212F3D" CornerRadius="8" Padding="9"
+            BorderThickness="2">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="#314B60"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Seleccionada, ElementName=Raiz}" Value="True">
+                        <Setter Property="BorderBrush" Value="#00E5FF"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="187"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Carátula (clic = VerDetalle). Si no hay imagen se muestra un icono por defecto -->
+            <Border Grid.Row="0" Background="#171A21" CornerRadius="6" Cursor="Hand"
+                    MouseLeftButtonUp="Caratula_Click" ClipToBounds="True">
+                <Grid>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE7FC;" FontSize="64"
+                               Foreground="#314B60" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Image Source="{Binding Caratula, ElementName=Raiz}" Stretch="UniformToFill"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Grid.Row="1" x:Name="txtTitulo" Text="{Binding Titulo, ElementName=Raiz}"
+                       Foreground="White" FontWeight="Bold" FontSize="13" Margin="0,6,0,0"
+                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Titulo, ElementName=Raiz}"/>
+            <TextBlock Grid.Row="2" x:Name="txtPlataforma" Text="{Binding Plataforma, ElementName=Raiz}"
+                       Foreground="#8F98A0" FontSize="12" Margin="0,2,0,0"/>
+            <TextBlock Grid.Row="3" x:Name="txtPrecio" Text="{Binding Precio, ElementName=Raiz, StringFormat={}{0:N2} €}"
+                       Foreground="#A4D007" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+
+            <Button Grid.Row="4" x:Name="btnAgregar" Content="Añadir al carrito" Height="32"
+                    Background="#5C7E10" Foreground="White" BorderThickness="0"
+                    FontWeight="SemiBold" Cursor="Hand" Click="BtnAgregar_Click"/>
+        </Grid>
+    </Border>
+</UserControl>

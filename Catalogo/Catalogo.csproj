@@ -26,8 +26,20 @@
     </Resource>
   </ItemGroup>
 
+  <!-- Carátulas de los juegos (columna caratula de la tabla Juegos) -->
+  <ItemGroup>
+    <Content Include="Caratulas\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <PackageReference Include="System.Speech" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Catalogo.Componentes\Catalogo.Componentes.csproj" />
   </ItemGroup>
 
 </Project>

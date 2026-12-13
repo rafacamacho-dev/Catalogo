@@ -69,6 +69,36 @@ namespace Catalogo
             }
         }
 
+        /// <summary>Devuelve todos los juegos de la tabla Juegos (Práctica 4).</summary>
+        public static List<Juego> ObtenerJuegos()
+        {
+            MySqlConnection? conexion = null;
+            try
+            {
+                conexion = AbrirConexion();
+                const string sql = "SELECT id, titulo, plataforma, precio, caratula FROM Juegos ORDER BY id";
+                using var cmd = new MySqlCommand(sql, conexion);
+                using var reader = cmd.ExecuteReader();
+                var juegos = new List<Juego>();
+                while (reader.Read())
+                {
+                    juegos.Add(new Juego
+                    {
+                        Id = reader.GetInt32("id"),
+                        Titulo = reader.GetString("titulo"),
+                        Plataforma = reader.GetString("plataforma"),
+                        Precio = reader.GetDecimal("precio"),
+                        Caratula = reader.IsDBNull(reader.GetOrdinal("caratula")) ? null : reader.GetString("caratula")
+                    });
+                }
+                return juegos;
+            }
+            finally
+            {
+                CerrarConexion(conexion);
+            }
+        }
+
         /// <summary>Inserta un usuario nuevo. Devuelve false si ya existía (UNIQUE).</summary>
         public static bool InsertarUsuario(string usuario, string password)
         {
